@@ -1,0 +1,6 @@
+{
+  "name": "AI Text Summarizer",
+  "description": "Turn long text into meaningful insights with real abstractive and extractive NLP summarization, document upload, hierarchical chunking, and live evaluation tests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

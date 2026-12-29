@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Text Summarizer — Turn Long Text Into Meaningful Insights</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="#home" class="brand">
+      <span class="brand-mark" aria-hidden="true">TS</span>
+      <span class="brand-name">AI Text Summarizer</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#how-it-works">How It Works</a>
+      <a href="#nlp-concepts">NLP Concepts</a>
+      <a href="#about">About</a>
+    </nav>
+    <button id="themeToggle" type="button" class="btn-outline" aria-label="Toggle color theme">
+      Dark Mode
+    </button>
+  </header>
+
+  <main>
+    <section id="home" class="hero container">
+      <h1>Turn Long Text Into Meaningful Insights.</h1>
+      <p class="subtitle">
+        Paste text or upload a <code>.txt</code> or <code>.pdf</code> document to generate clear abstractive or extractive summaries with live statistics.
+      </p>
+
+      <div class="workspace-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Source Text</h2>
+            <div class="panel-actions">
+              <label for="fileInput" class="btn-outline btn-sm upload-label">Upload .txt / .pdf</label>
+              <input id="fileInput" type="file" accept=".txt,.pdf" hidden />
+              <button id="clearInputBtn" type="button" class="btn-ghost btn-sm">Clear</button>
+            </div>
+          </div>
+
+          <textarea
+            id="sourceText"
+            rows="12"
+            placeholder="Type or paste an article, research excerpt, or meeting notes (minimum 20 words)..."
+          ></textarea>
+
+          <div class="input-meta">
+            <span id="originalWordCount">0 words</span>
+            <span id="uploadNotice" class="muted"></span>
+          </div>
+
+          <div class="controls">
+            <div class="control-group">
+              <span class="control-label">Summary Length</span>
+              <div class="segmented" role="group" aria-label="Summary length">
+                <button type="button" class="seg-btn" data-length="short">Short</button>
+                <button type="button" class="seg-btn active" data-length="medium">Medium</button>
+                <button type="button" class="seg-btn" data-length="detailed">Detailed</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Method</span>
+              <div class="segmented" role="group" aria-label="Summarization method">
+                <button type="button" class="seg-btn active" data-mode="abstractive">Abstractive</button>
+                <button type="button" class="seg-btn" data-mode="extractive">Extractive</button>
+              </div>
+            </div>
+
+            <button id="summarizeBtn" type="button" class="btn-primary">Summarize Text</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Generated Summary</h2>
+            <div class="panel-actions">
+              <button id="copyBtn" type="button" class="btn-outline btn-sm" disabled>Copy</button>
+              <button id="downloadBtn" type="button" class="btn-outline btn-sm" disabled>Download .txt</button>
+              <button id="regenBtn" type="button" class="btn-ghost btn-sm" disabled>Regenerate</button>
+              <button id="clearOutputBtn" type="button" class="btn-ghost btn-sm" disabled>Clear</button>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div><span class="stat-label">Original Words</span><strong id="statOriginal">0</strong></div>
+            <div><span class="stat-label">Summary Words</span><strong id="statSummary">0</strong></div>
+            <div><span class="stat-label">Reduction</span><strong id="statReduction">0%</strong></div>
+            <div><span class="stat-label">Chunks</span><strong id="statChunks">0</strong></div>
+          </div>
+
+          <div id="statusMessage" class="status-banner" hidden></div>
+
+          <div id="summaryOutput" class="output-area empty">
+            Your generated summary will appear here after you enter text and click Summarize Text.
+          </div>
+
+          <div id="resultMeta" class="result-meta" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section container">
+      <h2>How It Works</h2>
+      <ol class="steps-grid">
+        <li><strong>1. Enter or upload text</strong><p>Type, paste, or extract readable text from .txt or .pdf documents.</p></li>
+        <li><strong>2. Select summary length</strong><p>Choose Short, Medium, or Detailed to control compression depth.</p></li>
+        <li><strong>3. Click Summarize</strong><p>The frontend sends validated text to the Flask backend endpoint.</p></li>
+        <li><strong>4. NLP preprocessing</strong><p>Text is cleaned, split into sentences, and chunked if it exceeds model limits.</p></li>
+        <li><strong>5. Generate summary</strong><p>DistilBART performs abstractive rewriting, with TF-IDF + MMR extractive fallback.</p></li>
+        <li><strong>6. Review and export</strong><p>Inspect live reduction metrics, copy the text, or download as a .txt file.</p></li>
+      </ol>
+    </section>
+
+    <section id="nlp-concepts" class="section container">
+      <h2>NLP Concepts</h2>
+      <div class="concepts-grid">
+        <article class="concept-card">
+          <h3>Natural Language Processing</h3>
+          <p>Enables software to segment sentences, tokenize words, filter stop words, and extract semantic meaning from unstructured human text.</p>
+        </article>
+        <article class="concept-card">
+          <h3>Extractive Summarization</h3>
+          <p>Scores and selects important sentences directly from the original text using TF-IDF weighting, position priors, and redundancy penalties.</p>
+        </article>
+        <article class="concept-card">
+          <h3>Abstractive Summarization</h3>
+          <p>Uses a pretrained sequence-to-sequence transformer (<code>sshleifer/distilbart-cnn-12-6</code>) to write new sentences that express the main ideas concisely.</p>
+        </article>
+        <article class="concept-card">
+          <h3>Evaluation Criteria</h3>
+          <p>Summaries are evaluated on relevance, readability, factual consistency, non-repetition, and preservation of the source document's central ideas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <h2>About This Project</h2>
+      <p class="about-text">
+        <strong>AI Text Summarizer</strong> is a beginner-to-intermediate AI/ML/NLP web application built with Python, Flask, Hugging Face Transformers, PyTorch, NLTK, HTML5, CSS3, and JavaScript. It demonstrates preprocessing, extractive vs. abstractive summarization, hierarchical chunking for long inputs, secure document handling, and automated testing.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <span>AI Text Summarizer · Python / Flask / Hugging Face Transformers</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
