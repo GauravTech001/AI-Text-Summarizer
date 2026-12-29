@@ -1,20 +1,39 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 🤖 AI Text Summarizer
 
-# Run and deploy your AI Studio app
+An AI-powered web application that converts lengthy text into short, meaningful summaries using Natural Language Processing (NLP).
 
-This contains everything you need to run your app locally.
+## 🚀 Live Demo
 
-View your app in AI Studio: https://ai.studio/apps/337021cc-436d-4584-9354-3bd372320366
+**Try the Project:** https://ai-text-summarizer.ai.studio
 
-## Run Locally
+## ✨ Features
 
-**Prerequisites:**  Node.js
+- AI-powered text summarization.
+- Short, medium and detailed summaries.
+- Simple and user-friendly interface.
+- Text input and summarization.
+- Copy and download summaries.
+- Word count and summary statistics.
+- Responsive design.
 
+## 🛠️ Technologies
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- Artificial Intelligence
+- Natural Language Processing (NLP)
+- Python
+- HTML, CSS and JavaScript
+
+## 🎯 Objective
+
+To simplify lengthy content by generating concise summaries while preserving important information and the original meaning.
+
+## 👨‍💻 Project Information
+
+- **Project:** AI Text Summarizer
+- **Organization:** SkillOrbit
+- **Project Type:** AI / NLP Minor Project
+- **Developer:** Gaurav Kumar
+
+---
+
+⭐ Developed as part of the SkillOrbit AI Internship Minor Project.
